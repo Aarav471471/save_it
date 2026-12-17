@@ -12,7 +12,7 @@ import com.phi.nance.data.local.entity.TransactionEntity
 @Database(
     entities = [TransactionEntity::class, FriendEntity::class, AccountEntity::class],
     version  = 4,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
