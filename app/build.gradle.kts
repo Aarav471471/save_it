@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.androidx.room)
 }
 
 android {
@@ -35,6 +36,19 @@ android {
     buildFeatures {
         compose = true
     }
+    testOptions {
+        // Robolectric runs the Room DAO and migration tests on the JVM, so CI runs them too.
+        unitTests.isIncludeAndroidResources = true
+    }
+    sourceSets {
+        // MigrationTestHelper reads the exported schemas as assets. Robolectric only sees the
+        // debug variant's assets (not src/test), so they go there; release builds don't include them.
+        getByName("debug").assets.srcDir("$projectDir/schemas")
+    }
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
@@ -80,6 +94,9 @@ dependencies {
 
     // Testing
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -2,23 +2,29 @@ package com.phi.nance.di
 
 import com.phi.nance.data.datastore.PreferencesDataStore
 import com.phi.nance.data.repository.AccountRepositoryImpl
+import com.phi.nance.data.repository.BudgetRepositoryImpl
 import com.phi.nance.data.repository.FriendRepositoryImpl
 import com.phi.nance.data.repository.TransactionRepositoryImpl
 import com.phi.nance.domain.repository.AccountRepository
+import com.phi.nance.domain.repository.BudgetRepository
 import com.phi.nance.domain.repository.FriendRepository
 import com.phi.nance.domain.repository.TransactionRepository
 import com.phi.nance.domain.usecase.AddAccountUseCase
+import com.phi.nance.domain.usecase.AddBudgetUseCase
 import com.phi.nance.domain.usecase.AddFriendUseCase
 import com.phi.nance.domain.usecase.AddTransactionUseCase
 import com.phi.nance.domain.usecase.DeleteAccountUseCase
+import com.phi.nance.domain.usecase.DeleteBudgetUseCase
 import com.phi.nance.domain.usecase.DeleteTransactionUseCase
 import com.phi.nance.domain.usecase.FilterTransactionsUseCase
 import com.phi.nance.domain.usecase.GetAccountsUseCase
+import com.phi.nance.domain.usecase.GetBudgetsForMonthUseCase
 import com.phi.nance.domain.usecase.GetFriendsUseCase
 import com.phi.nance.domain.usecase.GetTransactionsUseCase
 import com.phi.nance.domain.usecase.ParseQuickEntryUseCase
 import com.phi.nance.domain.usecase.SettleFriendDebtUseCase
 import com.phi.nance.domain.usecase.SubmitQuickEntryUseCase
+import com.phi.nance.domain.usecase.UpdateBudgetUseCase
 import com.phi.nance.domain.usecase.UpdateTransactionUseCase
 import com.phi.nance.ui.screens.add.AddTransactionViewModel
 import com.phi.nance.ui.screens.analytics.AnalyticsViewModel
@@ -39,6 +45,7 @@ val appModule = module {
     single<TransactionRepository> { TransactionRepositoryImpl(get()) }
     single<FriendRepository>      { FriendRepositoryImpl(get()) }
     single<AccountRepository>     { AccountRepositoryImpl(get()) }
+    single<BudgetRepository>      { BudgetRepositoryImpl(get()) }
 
     // Use cases
     factory { ParseQuickEntryUseCase() }
@@ -54,6 +61,10 @@ val appModule = module {
     factory { GetAccountsUseCase(get()) }
     factory { AddAccountUseCase(get()) }
     factory { DeleteAccountUseCase(get()) }
+    factory { AddBudgetUseCase(get()) }
+    factory { UpdateBudgetUseCase(get()) }
+    factory { DeleteBudgetUseCase(get()) }
+    factory { GetBudgetsForMonthUseCase(get()) }
 
     // ViewModels
     viewModel { HomeViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
