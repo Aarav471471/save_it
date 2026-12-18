@@ -7,6 +7,8 @@ Categories: Pass
 Theme: Pass
 Accent Colour: Fail (Only works on first app app launch, switching from settings menu does nothing)
 Income Tracking: Fail(The transaction is visible but there is no actual place where that data is used)
+Calendar: Pass
+Analytics: Fail(Couldn't find)
 
 Q1-The feature I found most useful was ofc expense tracking
 Q2-Data visualisation for spend in different categories, and many other aspects like increase/decrease in spends for different categories, this could be added
