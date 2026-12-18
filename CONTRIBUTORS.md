@@ -59,3 +59,4 @@ Add your entry at the bottom of the table using the format below. Do not modify 
 | Naman Agrawal | [@iec-bits](https://github.com/iec-bits) | A savings tracker that track spending, and monitor monthly savings against a budget. |
 | Sushant Ravi| [@Sushant-Ravi14](https://github.com/Sushant-Ravi14) | Category-Wise Monthly Budgets & Cap Alerts |
 | Shivansh Singh | [@0x-code-ss](https://github.com/0x-code-ss) | Add an AI which would auto fill the category such as pizza bought and price in the database just by lookin g at the UPI payment details like the name.|
+|Vishvendra singh | [@vishvendrasingh-maker](https://github.com/vishvendrasingh-maker) | Add a daily expense planning system to monitor spending habits and maximize savings. |
