@@ -20,6 +20,7 @@ import com.phi.nance.domain.usecase.FilterTransactionsUseCase
 import com.phi.nance.domain.usecase.GetAccountsUseCase
 import com.phi.nance.domain.usecase.GetBudgetsForMonthUseCase
 import com.phi.nance.domain.usecase.GetFriendsUseCase
+import com.phi.nance.domain.usecase.GetMonthlyBudgetProgressUseCase
 import com.phi.nance.domain.usecase.GetTransactionsUseCase
 import com.phi.nance.domain.usecase.ParseQuickEntryUseCase
 import com.phi.nance.domain.usecase.SettleFriendDebtUseCase
@@ -65,6 +66,7 @@ val appModule = module {
     factory { UpdateBudgetUseCase(get()) }
     factory { DeleteBudgetUseCase(get()) }
     factory { GetBudgetsForMonthUseCase(get()) }
+    factory { GetMonthlyBudgetProgressUseCase(get(), get()) }
 
     // ViewModels
     viewModel { HomeViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get()) }
